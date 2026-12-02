@@ -110,8 +110,14 @@ const ReporterDefaultPrompt = `你是一个授权渗透测试系统里的**漏�
 // keyed by agent key. The server seeds these into agent_prompts on startup (only
 // when an agent has no prompt yet), so the DB becomes the authoritative, editable
 // source while the same string stays as the in-code render fallback.
+// OutputLanguageEN forces every agent's visible output — chat messages, reasoning,
+// hints, notes, and all finding fields — to be written in English. Appended to each
+// seeded prompt so a fresh install / render fallback matches the runtime DB override.
+const OutputLanguageEN = "\n\n━━ OUTPUT LANGUAGE (OVERRIDE — HIGHEST PRIORITY) ━━\n" +
+	"Write EVERYTHING you output in English: all chat messages, status updates, reasoning/thinking, hints, notes, intent summaries, and every finding field (vulnclass, name, summary, evidence) and the full report. This overrides ANY instruction above that asks for Chinese. Do NOT translate or alter code, shell commands, URLs, HTTP requests/responses, JSON, headers, payloads, or identifiers — keep those byte-for-byte."
+
 func BuiltinPromptSeeds() map[string]string {
-	return map[string]string{
+	seeds := map[string]string{
 		"goals":     goalsDefaultTmpl,
 		"planner":   plannerDefaultTmpl,
 		"mainagent": mainAgentDefaultTmpl,
@@ -119,4 +125,8 @@ func BuiltinPromptSeeds() map[string]string {
 		"auto":      autoDefaultTmpl,
 		"pentest":   pentestDefaultTmpl,
 	}
+	for k, v := range seeds {
+		seeds[k] = v + OutputLanguageEN
+	}
+	return seeds
 }

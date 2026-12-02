@@ -1,6 +1,6 @@
 ---
 name: api-recon
-description: 收集网站API接口时调用该skill。
+description: Use this skill to enumerate a website's API endpoints.
 ---
 
 # API Recon（前端接口侦察）
